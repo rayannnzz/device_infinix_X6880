@@ -314,6 +314,7 @@ ro.vendor.mtk.sensor.support=yes
 
 # Surfaceflinger
 debug.renderengine.backend=skiaglthreaded
+debug.renderengine.blur_algorithm=kawase2_fix_aliasing
 debug.sf.auto_latch_unsignaled=1
 debug.sf.enable_gl_backpressure=1
 debug.sf.enable_hwc_vds=0
