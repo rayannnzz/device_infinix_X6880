@@ -435,7 +435,11 @@ PRODUCT_PACKAGES += \
     libdumpstateutil.vendor
 
 # Shipping API levels
-PRODUCT_SHIPPING_API_LEVEL := 33
+# Android 17 bringup: bump from 33 (A13) to 37 (SDK 37 / Android 17).
+# NOTE: base vendor blobs are still from the Android 15 dump (145SP10) --
+# a real X6880 A17 dump does not exist yet. This is a staged bringup.
+PRODUCT_SHIPPING_API_LEVEL := 37
+BOARD_SHIPPING_API_LEVEL := 37
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \

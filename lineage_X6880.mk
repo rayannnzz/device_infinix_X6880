@@ -25,5 +25,9 @@ PRODUCT_GMS_CLIENTID_BASE := android-transsion
 PRODUCT_SYSTEM_NAME := X6880-OP
 PRODUCT_SYSTEM_DEVICE := X6880
 
-BUILD_FINGERPRINT := Infinix/X6880-OP/Infinix-X6880:15/AP3A.240905.015.A2/145011:user/release-keys
+# Android 17 bringup fingerprint.
+# BASE DUMP IS STILL ANDROID 15 (145SP10) -- no X6880 A17 dump exists yet, so
+# this :17 fingerprint is a PLACEHOLDER. Banking apps / Play Integrity checks
+# will likely fail until a real A17 dump is available to source it from.
+BUILD_FINGERPRINT := Infinix/X6880-OP/Infinix-X6880:17/AP4A.250105.002/145011:user/release-keys
 
