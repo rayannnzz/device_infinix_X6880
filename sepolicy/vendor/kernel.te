@@ -1,0 +1,3 @@
+allow kernel { sysfs_therm sysfs_devices_block sysfs_zram }:dir search;
+dontaudit kernel { proc proc_dirty proc_drop_caches proc_net proc_sched proc_swappiness proc_watermark_boost_factor }:file write;
+dontaudit kernel { sysfs_devices_system_cpu sysfs_transparent_hugepage }:file write;

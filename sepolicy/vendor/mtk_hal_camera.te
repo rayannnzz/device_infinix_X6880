@@ -36,6 +36,7 @@ allow mtk_hal_camera vendor_megvii_data_file:dir { read write open add_name sear
 allow mtk_hal_camera vendor_megvii_data_file:file { read write create getattr open };
 allow mtk_hal_camera property_socket:sock_file write;
 allow mtk_hal_camera hal_trancamserver_hwservice:hwservice_manager find;
+dontaudit mtk_hal_camera { system_data_file shell_data_file }:dir search;
 
 get_prop(mtk_hal_camera, vendor_camera_prop)
 set_prop(mtk_hal_camera, vendor_mtk_camera_prop)

@@ -19,3 +19,5 @@ rw_dir_file(vendor_init, sysfs_leds)
 allow vendor_init nfc_device:lnk_file setattr;
 allow vendor_init sysfs:file create;
 allow vendor_init vendor_audio_prop:property_service set;
+set_prop(vendor_init, vendor_default_prop)
+dontaudit vendor_init vendor_userdir_file:dir { add_name write };

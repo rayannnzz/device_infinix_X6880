@@ -14,6 +14,9 @@ on post-fs
    start nfc_hal_service.tms
 
 on post-fs-data
+    # dt2w
+    write /proc/gesture_function cc1
+
     chmod 0660 /dev/MAINAF
     chown system camera /dev/MAINAF
 

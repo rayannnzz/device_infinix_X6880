@@ -6,6 +6,7 @@ apply_local_patches() {
   local top dir entry repo p r rc=0
   local list=(
     "frameworks/base|0001-SystemUI-biometrics-Add-HBM-Trigger-for-Transsion-UDFPS.patch"
+    "packages/modules/Bluetooth|0002-Bluetooth-fix-A2DP-suspend-hang.patch"
   )
 
   if [ -n "$SKIP_LOCAL_PATCHES" ]; then

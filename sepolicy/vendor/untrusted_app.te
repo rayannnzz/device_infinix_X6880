@@ -1,3 +1,9 @@
 allow untrusted_app unlabeled:filesystem getattr;
 
+dontaudit untrusted_app shell_test_data_file:dir search;
+dontaudit untrusted_app debugfs_trace_marker:file getattr;
+dontaudit untrusted_app dalvikcache_data_file:file execmod;
+dontaudit untrusted_app { proc proc_misc proc_kmsg proc_keys proc_tty_drivers proc_bus_input }:file { read getattr };
+dontaudit untrusted_app { build_bootimage_prop qemu_hw_prop qemu_sf_lcd_density_prop serialno_prop }:file read;
+
 get_prop(untrusted_app, vendor_camera_prop)

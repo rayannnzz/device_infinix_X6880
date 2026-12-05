@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000002 Mon Sep 17 00:00:00 2001
+From: rayannnzz <samsulwkwkwkwk@gmail.com>
+Date: Fri, 4 Dec 2026 13:10:00 +0700
+Subject: [PATCH] Fix BT A2DP idle suspend hang
+
+Some headsets never answer AVDTP Suspend. out_standby() then waits until
+the timeout, the BluetoothAudioSession gives up, tears the session down
+and removes the A2DP device from audio policy, so the next playback is
+routed to the phone speaker while BT is still connected.
+
+Keep the A2DP stream started on standby instead of sending a suspend
+request; the ACL still goes idle on its own (sniff mode).
+
+Signed-off-by: rayannnzz <samsulwkwkwkwk@gmail.com>
+---
+ system/audio_bluetooth_hw/stream_apis.cc | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/system/audio_bluetooth_hw/stream_apis.cc b/system/audio_bluetooth_hw/stream_apis.cc
+index 3f9d13f46c..b261afef00 100644
+--- a/system/audio_bluetooth_hw/stream_apis.cc
++++ b/system/audio_bluetooth_hw/stream_apis.cc
+@@ -264,8 +264,10 @@ static int out_standby(struct audio_stream* stream) {
+   LOG(VERBOSE) << __func__ << ": state=" << out->bluetooth_output_->GetState()
+                << " being standby (suspend)";
+   if (out->bluetooth_output_->GetState() == BluetoothStreamState::STARTED) {
++    // Some sinks never answer AVDTP Suspend. Keep the stream started and let
++    // the ACL go idle; suspending here would time out, tear the session down
++    // and route audio to the phone speaker on the next play.
+     out->frames_rendered_ = 0;
+-    retval = (out->bluetooth_output_->Suspend() ? 0 : -EIO);
+   } else if (out->bluetooth_output_->GetState() == BluetoothStreamState::STARTING ||
+              out->bluetooth_output_->GetState() == BluetoothStreamState::SUSPENDING) {
+     LOG(WARNING) << __func__ << ": state=" << out->bluetooth_output_->GetState()
+
+-- 
+2.47.0
+
